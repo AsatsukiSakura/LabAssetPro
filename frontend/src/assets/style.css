@@ -1,0 +1,33 @@
+/* src/assets/style.css */
+
+/* ✨ 核心修复：重写 Element Plus 的全局字号变量 */
+:root {
+  --el-font-size-base: 16px;  /* 基础字号放大至 16px (默认14px) */
+  --el-font-size-small: 14px; /* 小字号放大至 14px (默认12px) */
+  --el-font-size-large: 18px; /* 大字号放大至 18px (默认16px) */
+}
+
+/* 全局重置与极简基础样式 */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  /* font-size: 18px; 这里的设置可以保留，用来兜底非 Element 组件的纯文本 */
+  background-color: #f5f7fa;
+  overflow: hidden;
+}
+
+/* 统一放大所有 Element Plus 表格内的字体 (如果你觉得 16px 还是不够，可以保留这个 !important，否则可以直接删掉) */
+.el-table {
+  font-size: 16px !important;
+}
+
+/* 页面主体内容区的背景 */
+.page-container {
+  padding: 20px;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+}

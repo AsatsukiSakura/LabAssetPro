@@ -1,0 +1,63 @@
+server:
+        port: 8080
+
+spring:
+        # 彻底关闭 Web 静态资源缓存（开发环境必备）
+        web:
+                resources:
+                        cache:
+                                period: 0
+
+        datasource:
+                url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:labasset}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+                driver-class-name: com.mysql.cj.jdbc.Driver
+                username: ${DB_USERNAME:root}
+                password: ${DB_PASSWORD:123456}
+                hikari:
+                        transaction-isolation: TRANSACTION_REPEATABLE_READ
+
+mybatis-plus:
+        configuration:
+                log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+        global-config:
+                db-config:
+                        id-type: auto
+
+system:
+        init-admin:
+                username: ${ADMIN_USER:superadmin}
+                password: ${ADMIN_PWD:111111}
+        init-data:
+                enable: false
+                # 种子数据中所有测试账号的共同密码（明文，运行时会被 bcrypt 加密）
+                user-password: ${INIT_USER_PWD:123456}
+        backup:
+                # MySQL安装目录下的 bin 文件夹路径（请根据你的电脑实际路径修改，注意最后的斜线不能少！）
+                # Windows 示例: "C:/Program Files/MySQL/MySQL Server 8.0/bin/"
+                # Linux 示例: "/usr/bin/"
+                mysql-bin-path: ${BACKUP_MYSQL_BIN_PATH:E:/MySQL/MySQL Server 8.0/bin/}
+                db-name: ${BACKUP_DB_NAME:labasset} # 要备份的数据库名
+
+        mail:
+                # 邮件服务开关：true=使用真实SMTP发送，false=仅在控制台模拟
+                enabled: ${MAIL_ENABLED:false}
+                # SMTP服务器配置（以QQ邮箱为例，其他邮箱请修改）
+                host: ${MAIL_HOST:smtp.qq.com}
+                port: ${MAIL_PORT:587}
+                username: ${MAIL_USERNAME:your-email@qq.com}  # 你的邮箱地址
+                password: ${MAIL_PASSWORD:your-authorization-code}  # 邮箱授权码（不是登录密码）
+                protocol: ${MAIL_PROTOCOL:smtp}
+                default-encoding: UTF-8
+                properties:
+                        mail:
+                                smtp:
+                                        auth: true
+                                        starttls:
+                                                enable: true
+                                                required: true
+                                ssl:
+                                        trust: smtp.qq.com
+                # 发件人显示名称
+                from: ${MAIL_FROM:科研仪器协作管理系统}
+                # 邮件主题前缀
+                subject-prefix: ${MAIL_SUBJECT_PREFIX:[设备管理系统]}
